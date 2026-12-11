@@ -60,6 +60,13 @@ public class MainActivity extends Activity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        SdkConfig config = OfferProSdk.getInstance().configForActivity();
+        if (config == null) {
+            Log.i(TAG, "Closing offer screen: no initialized SDK session");
+            finish();
+            return;
+        }
+
         CookieManager cm = CookieManager.getInstance();
         cm.setAcceptCookie(true);
 
@@ -99,8 +106,7 @@ public class MainActivity extends Activity {
 
 
         // JS interface (if you need it)
-        String encKey = OfferProSdk.getInstance().getConfig().encKey;
-        webView.addJavascriptInterface(new ItkrBridge(this, encKey), "itkr");
+        webView.addJavascriptInterface(new ItkrBridge(this, config.encKey), "itkr");
 
         webView.setWebViewClient(new BrowserClient());
         webView.setWebChromeClient(new BrowserChrome());
@@ -171,7 +177,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        webView.saveState(outState);
+        if (webView != null) webView.saveState(outState);
     }
 
     @Override
@@ -207,7 +213,7 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_BACK && webView.canGoBack()) {
+        if (keyCode == KeyEvent.KEYCODE_BACK && webView != null && webView.canGoBack()) {
             webView.goBack();
             return true;
         }

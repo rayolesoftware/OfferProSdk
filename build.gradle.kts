@@ -6,5 +6,5 @@ plugins {
 
 allprojects {
     group = "com.github.rayolesoftware" // for JitPack
-    version = "0.0.0-SNAPSHOT"           // JitPack uses your git tag version
+    version = "v1.0.15"
 }

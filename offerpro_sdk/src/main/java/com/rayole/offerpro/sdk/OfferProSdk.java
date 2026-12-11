@@ -75,6 +75,11 @@ public final class OfferProSdk {
         return config;
     }
 
+    // Android can restore the offer Activity before the host reinitializes the SDK.
+    synchronized SdkConfig configForActivity() {
+        return isInitialized() ? config : null;
+    }
+
     /** Open the WebView Activity with ?enc=<...>&app_id=<...> */
     public void openWall(Activity activity) {
         if (!isInitialized()) throw new IllegalStateException("OfferProSdk not initialized");
